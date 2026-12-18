@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050308" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="referrer" content="no-referrer" />
+  <title>星河宇宙 · 7大 16 万粒子 3D 顶奢雕塑</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/long-cang/index.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/great-vibes/index.css" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/long-cang/index.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/great-vibes/index.css" />
+  </noscript>
+  <script type="module" crossorigin src="./assets/index-35D3cbog.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CtRU581T.css">
+</head>
+<body class="intro-pending">
+  <canvas id="scene" aria-label="3D 星河粒子圣诞树交互画布" tabindex="0"></canvas>
+
+  <!-- 极柔底部安全暗角：提升底缘文字与 Dock 在高密星尘上的对比度 -->
+  <div class="viewport-vignette" aria-hidden="true"></div>
+
+  <!-- 圣诞树主标题（支持点击内联编辑） -->
+  <div id="greeting-wrap" class="greeting-wrap">
+    <div class="greeting-eyebrow" aria-hidden="true">COSMIC WINTER EDITION</div>
+    <h1
+      id="greeting"
+      class="greeting"
+      title="点击编辑祝福语（Enter 确认）"
+      aria-label="主标题文字，点击可修改"
+    >Merry Christmas</h1>
+  </div>
+
+  <!-- 左下角数字艺术展签：随 7 大宇宙形态平滑切换 -->
+  <div id="sculpture-plaque" class="sculpture-plaque" aria-live="polite">
+    <div class="plaque-meta">
+      <span id="plaque-index" class="plaque-index">01</span>
+      <span class="plaque-sep" aria-hidden="true">/</span>
+      <span id="plaque-en" class="plaque-en">COSMIC CHRISTMAS TREE</span>
+    </div>
+    <div id="plaque-cn" class="plaque-cn">星河圣诞树</div>
+    <div id="plaque-sub" class="plaque-sub">螺旋流金 · 冬日星尘礼赞</div>
+  </div>
+
+  <!-- 右上角极简悬浮图标组：主题 / 定制工坊 / 控制台 / 音乐 -->
+  <div id="top-actions" class="top-actions" aria-label="快捷工具">
+    <div class="popover-anchor">
+      <button
+        id="btn-popover-theme"
+        class="fab-btn"
+        type="button"
+        title="切换星河主题配色"
+        aria-label="切换主题配色"
+        aria-expanded="false"
+        aria-controls="panel-theme"
+      >
+        <span id="current-theme-swatch" class="fab-swatch" aria-hidden="true"></span>
+      </button>
+      <div id="panel-theme" class="glass-popover popover-theme hidden" role="dialog" aria-label="主题配色">
+        <div class="popover-header">
+          <span class="popover-kicker">PALETTE</span>
+          <strong class="popover-title">星河主题</strong>
+        </div>
+        <div id="theme-group" class="theme-group" role="group" aria-label="主题配色切换"></div>
+      </div>
+    </div>
+
+    <div class="popover-anchor">
+      <button
+        id="btn-popover-studio"
+        class="fab-btn"
+        type="button"
+        title="照片挂件 · 冬日祝福 · 手势交互"
+        aria-label="创意互动定制"
+        aria-expanded="false"
+        aria-controls="panel-studio"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+          <path d="M19 3v4M17 5h4M5 17v4M3 19h4"/>
+        </svg>
+        <span id="photo-badge" class="photo-badge hidden">0</span>
+        <span id="studio-cam-indicator" class="fab-live-dot hidden" aria-hidden="true"></span>
+      </button>
+      <div id="panel-studio" class="glass-popover popover-studio hidden" role="dialog" aria-label="创意互动定制">
+        <div class="popover-header">
+          <span class="popover-kicker">STUDIO</span>
+          <strong class="popover-title">专属定制</strong>
+        </div>
+        <div class="studio-list">
+          <button id="btn-photos" class="menu-item-btn" type="button" title="管理交互照片挂件 (G)" aria-label="管理照片挂件">
+            <span class="menu-item-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+                <circle cx="8.5" cy="9.5" r="1.5"/>
+                <path d="M21 15.5l-4.5-4.5-6 6-2.5-2.5L3 19"/>
+              </svg>
+            </span>
+            <span class="menu-item-copy">
+              <span class="menu-item-label">星河照片挂件</span>
+              <span id="studio-photo-count" class="menu-item-desc">本地上传 · 星云照片墙</span>
+            </span>
+            <span class="menu-item-kbd">G</span>
+          </button>
+
+          <button id="btn-blessing" class="menu-item-btn" type="button" title="编辑开场与烟花祝福文字" aria-label="编辑祝福文字">
+            <span class="menu-item-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+              </svg>
+            </span>
+            <span class="menu-item-copy">
+              <span class="menu-item-label">编辑冬日祝福</span>
+              <span class="menu-item-desc">自定义开场信笺与烟花文字</span>
+            </span>
+          </button>
+
+          <button id="btn-cam" class="menu-item-btn cam-btn" type="button" title="开启摄像头手势交互" aria-label="开启或关闭手势控制">
+            <span class="menu-item-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 11V6a2 2 0 0 0-4 0v4"/>
+                <path d="M14 10V4a2 2 0 0 0-4 0v6"/>
+                <path d="M10 10.5V6a2 2 0 0 0-4 0v8"/>
+                <path d="M6 14a2 2 0 0 0-2 2v1a5 5 0 0 0 5 5h4a6 6 0 0 0 6-6v-5a2 2 0 0 0-4 0"/>
+              </svg>
+            </span>
+            <span class="menu-item-copy">
+              <span class="menu-item-label">隔空手势交互</span>
+              <span class="menu-item-desc">握拳聚树 · 张掌星云 · 3-2-1 烟花</span>
+            </span>
+            <span class="cam-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="popover-anchor">
+      <button
+        id="btn-popover-settings"
+        class="fab-btn"
+        type="button"
+        title="画质 · 音乐 · 视角与场景设置"
+        aria-label="场景与系统设置"
+        aria-expanded="false"
+        aria-controls="panel-settings"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <circle cx="9" cy="7" r="2"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+          <circle cx="15" cy="17" r="2"/>
+        </svg>
+      </button>
+      <div id="panel-settings" class="glass-popover popover-settings hidden" role="dialog" aria-label="画质与场景设置">
+        <div class="popover-header">
+          <span class="popover-kicker">CONSOLE</span>
+          <strong class="popover-title">画质与场景</strong>
+        </div>
+
+        <div class="popover-section">
+          <div class="section-row-head">
+            <span class="section-label">渲染画质</span>
+            <span id="quality-hint" class="section-meta">极致密集</span>
+          </div>
+          <div id="quality-segmented" class="segmented-control" role="radiogroup" aria-label="渲染画质">
+            <button class="seg-btn" type="button" data-quality="low" role="radio" aria-checked="false">流畅</button>
+            <button class="seg-btn" type="button" data-quality="medium" role="radio" aria-checked="false">标准</button>
+            <button class="seg-btn active" type="button" data-quality="high" role="radio" aria-checked="true">精细</button>
+          </div>
+          <select id="select-quality" class="sr-only" aria-label="渲染画质" tabindex="-1">
+            <option value="low">流畅</option>
+            <option value="medium">标准</option>
+            <option value="high" selected>精细</option>
+          </select>
+        </div>
+
+        <div class="popover-section">
+          <div class="section-row-head">
+            <span class="section-label">背景配乐</span>
+            <span id="music-track-name" class="section-meta">内置 11 首冬日乐章</span>
+          </div>
+          <div class="action-grid action-grid-2">
+            <button id="btn-music-next" class="panel-btn" type="button" title="切换 11 首内置曲目 (N)" aria-label="切换下一首音乐">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 4 15 12 5 20 5 4"/>
+                <line x1="19" y1="5" x2="19" y2="19"/>
+              </svg>
+              <span>切歌</span>
+            </button>
+            <button id="btn-music-upload" class="panel-btn" type="button" title="导入本地 MP3 音乐播放（不上传网络）" aria-label="导入本地音乐">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span>导入 MP3</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="popover-section">
+          <div class="section-row-head">
+            <span class="section-label">场景控制</span>
+          </div>
+          <div class="action-grid action-grid-2">
+            <button id="btn-rotate" class="panel-btn" type="button" title="暂停/继续旋转 (Space)" aria-label="暂停自动旋转">
+              <svg class="icon-pause" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                <line x1="8" y1="5" x2="8" y2="19"/>
+                <line x1="16" y1="5" x2="16" y2="19"/>
+              </svg>
+              <svg class="icon-play hidden" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"/>
+              </svg>
+              <span id="rotate-label">暂停旋转</span>
+            </button>
+
+            <button id="btn-replay" class="panel-btn" type="button" title="重播开场动画 (I)" aria-label="重播开场动画">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"/>
+              </svg>
+              <span>重播开场</span>
+            </button>
+
+            <button id="btn-reset" class="panel-btn" type="button" title="重置视角 (R)" aria-label="重置相机视角">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span>重置视角</span>
+            </button>
+
+            <button id="btn-full" class="panel-btn" type="button" title="切换全屏 (F)" aria-label="切换全屏">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"/>
+                <polyline points="9 21 3 21 3 15"/>
+                <line x1="21" y1="3" x2="14" y2="10"/>
+                <line x1="3" y1="21" x2="10" y2="14"/>
+              </svg>
+              <span id="full-label">全屏观赏</span>
+            </button>
+
+            <button id="btn-toolbar-landscape" class="panel-btn" type="button" hidden>横屏</button>
+          </div>
+        </div>
+
+        <div id="status" class="status">正在点亮星河…</div>
+      </div>
+    </div>
+
+    <button id="btn-toolbar-show" class="toolbar-restore hidden" type="button" title="展开底部控制栏 (H)" aria-label="展开设置">
+      <svg class="toolbar-restore-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/>
+        <circle cx="12" cy="12" r="2.5"/>
+      </svg>
+      <span class="toolbar-restore-label">显示控制栏</span>
+    </button>
+
+    <button id="btn-sound" class="sound-toggle" type="button" title="开启背景音乐 (M) · 互动音效已开启" aria-label="开启背景音乐" aria-pressed="false">
+      <svg class="sound-icon sound-icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l11-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="17" cy="16" r="3"/>
+      </svg>
+      <svg class="sound-icon sound-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l11-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="17" cy="16" r="3"/>
+        <path d="M3 3l18 18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- 底部居中极简悬浮 Dock：只保留核心形态切换与两大核心视觉特效 -->
+  <div class="toolbar" role="toolbar" aria-label="星河宇宙形态与特效控制栏">
+    <div id="shape-scroll-wrap" class="shape-scroll-wrap">
+      <div id="shape-group" class="shape-group" role="group" aria-label="宇宙粒子形态切换">
+        <button class="tool-btn shape-btn active" type="button" data-shape="tree" title="星河圣诞树 (1)">圣诞树</button>
+        <button class="tool-btn shape-btn" type="button" data-shape="saturn" title="流金土星巨环 (2)">土星巨环</button>
+        <button class="tool-btn shape-btn" type="button" data-shape="blackhole" title="卡冈图雅黑洞 (3)">黑洞星涡</button>
+        <button class="tool-btn shape-btn" type="button" data-shape="galaxy" title="仙女座棒旋星系 (4)">仙女座星系</button>
+        <button class="tool-btn shape-btn" type="button" data-shape="knot" title="3D 莫比乌斯量子星环 (5)">量子星环</button>
+        <button class="tool-btn shape-btn" type="button" data-shape="butterfly" title="3D 实时振翅星河幻蝶 (6)">星河幻蝶</button>
+        <button class="tool-btn shape-btn" type="button" data-shape="heart" title="3D 璀璨星河之心 (7)">星河之心</button>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <div class="dock-effects" role="group" aria-label="核心星河特效">
+      <button id="btn-mode" class="tool-btn effect-btn" type="button" title="切换星云散开与照片墙 (X)" aria-label="切换树形或星云模式">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="2.2"/>
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>
+        </svg>
+        <span id="mode-label">星云散开</span>
+      </button>
+      <button id="btn-photo-fireworks" class="tool-btn effect-btn" type="button" aria-pressed="false" title="绽放星河烟花秀">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>
+        </svg>
+        <span id="fireworks-label">烟花秀</span>
+      </button>
+      <button id="btn-toolbar-hide" class="tool-btn icon-btn dock-hide-btn" type="button" title="进入纯净沉浸模式 (H)" aria-label="收起控制栏">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+          <line x1="1" y1="1" x2="23" y2="23"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <button id="btn-landscape" class="landscape-toggle" type="button" hidden>横屏</button>
+
+  <div id="intro-poetry" class="intro-poetry hidden" aria-hidden="true">
+    <div id="poetry-letter" class="poetry-letter" title="点击编辑祝福文字">
+      <div id="poetry-to" class="poetry-to"></div>
+      <div id="poetry-lines" class="poetry-lines"></div>
+    </div>
+  </div>
+
+  <div id="hand-reticle" class="hand-reticle hidden" aria-hidden="true"></div>
+
+  <aside id="cam-hud" class="cam-hud hidden" aria-live="polite">
+    <div class="cam-hud-header">
+      <span class="cam-hud-title">手势交互</span>
+      <div class="cam-hud-actions">
+        <button id="btn-cam-collapse" class="cam-close cam-collapse-btn" title="收起或展开摄像头画面" aria-label="收起摄像头画面">收起</button>
+        <button id="btn-cam-close" class="cam-close" title="关闭摄像头" aria-label="关闭摄像头">×</button>
+      </div>
+    </div>
+    <div class="cam-preview-wrap">
+      <video id="webcam-video" playsinline muted></video>
+      <canvas id="webcam-canvas" width="208" height="156"></canvas>
+    </div>
+    <div id="gesture-badge" class="gesture-badge">准备中…</div>
+    <div id="cam-progress" class="cam-progress hidden" aria-hidden="true">
+      <div id="cam-progress-bar" class="cam-progress-bar"></div>
+    </div>
+    <div id="cam-error" class="cam-error hidden"></div>
+    <div class="gesture-legend">
+      <span>握拳 聚树</span>
+      <span>张掌 星云</span>
+      <span>捏合 抓照/星光</span>
+      <span>挥手 旋转/缩放</span>
+      <span class="gesture-fireworks">
+        3 → 2 → 1 · 烟花秀<br>
+        <svg width="90" height="24" viewBox="0 0 90 24" role="img" aria-label="用同一只手伸出食指、中指和无名指，再依次收起无名指、中指">
+          <defs>
+            <g id="fireworks-hand-palm">
+              <path fill="#e8bf70" d="M4 11.5c-1.4.1-2.5 1.2-2.5 2.7 0 .8.3 1.5.8 2.1l3.1 3.6c1.3 1.5 2.6 2.1 4.8 2.1h3.6c3.7 0 6.2-2.7 6.2-6.2V13c0-1.5-1.1-2.6-2.6-2.6H7.6c-1 0-1.8.6-2.2 1.4-.4-.2-.9-.3-1.4-.3Z"/>
+              <path fill="none" stroke="#946529" stroke-linecap="round" d="M5.4 11.8 8 14.4c.6.6 1.6.8 2.4.5l1.8-.7"/>
+            </g>
+            <path id="fireworks-hand-index" d="M7 12 6.4 5.5"/>
+            <path id="fireworks-hand-middle" d="M11 12V3.5"/>
+          </defs>
+          <g fill="none" stroke="#e8bf70" stroke-width="3.2" stroke-linecap="round">
+            <use href="#fireworks-hand-index"/>
+            <use href="#fireworks-hand-middle"/>
+            <path d="M15 12l.6-6.5"/>
+            <use href="#fireworks-hand-index" x="34"/>
+            <use href="#fireworks-hand-middle" x="34"/>
+            <use href="#fireworks-hand-index" x="68"/>
+          </g>
+          <use href="#fireworks-hand-palm"/>
+          <use href="#fireworks-hand-palm" x="34"/>
+          <use href="#fireworks-hand-palm" x="68"/>
+          <path d="M24 12h7m-3-3 3 3-3 3m30-3h7m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </div>
+  </aside>
+
+  <input id="photo-input" type="file" accept="image/*" multiple class="hidden" />
+  <input id="music-input" type="file" accept="audio/*" class="hidden" />
+
+  <div id="photo-modal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+    <div class="photo-modal-card">
+      <div class="photo-modal-header">
+        <div class="modal-heading">
+          <span class="modal-kicker">MEMORY GALLERY</span>
+          <strong id="photo-modal-title">星河照片挂件</strong>
+        </div>
+        <button id="btn-photo-close" class="modal-close-btn" aria-label="关闭照片管理">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <p id="photo-modal-status" class="photo-modal-tip photo-modal-alert hidden" role="status"></p>
+      <div id="photo-grid" class="photo-grid"></div>
+      <p class="photo-modal-tip">纯本地保存，绝不上传网络。切换「星云散开」可环绕观赏照片墙，开启「烟花秀」可绽放照片粒子烟花。</p>
+      <div id="photo-edit-actions" class="photo-modal-actions modal-footer-actions">
+        <button id="btn-photo-clear" class="modal-btn modal-btn-ghost" type="button">清空全部</button>
+        <button id="btn-photo-upload" class="modal-btn modal-btn-primary" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span>选择照片</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="blessing-modal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-labelledby="blessing-modal-title">
+    <div class="photo-modal-card">
+      <div class="photo-modal-header">
+        <div class="modal-heading">
+          <span class="modal-kicker">WINTER LETTER</span>
+          <strong id="blessing-modal-title">编辑冬日祝福</strong>
+        </div>
+        <button id="btn-blessing-close" class="modal-close-btn" aria-label="关闭祝福编辑">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <label class="blessing-field">
+        <span>称呼 / 抬头</span>
+        <input id="input-blessing-to" class="blessing-input" type="text" maxlength="40" placeholder="例如：TO: 亲爱的你" />
+      </label>
+      <label class="blessing-field">
+        <span>祝福正文（每行一句）</span>
+        <textarea id="input-blessing-body" class="blessing-textarea" rows="5" placeholder="每行输入一句祝福语…"></textarea>
+      </label>
+      <div class="blessing-firework-fields">
+        <label class="blessing-field">
+          <span>祝福者署名（选填）</span>
+          <input id="input-blessing-sender" class="blessing-input" type="text" maxlength="16" placeholder="例如 小雪" />
+        </label>
+        <label class="blessing-field">
+          <span>烟花文字</span>
+          <input id="input-blessing-firework" class="blessing-input" type="text" maxlength="24" placeholder="圣诞快乐" />
+        </label>
+      </div>
+      <div class="photo-modal-actions modal-footer-actions">
+        <button id="btn-blessing-reset" class="modal-btn modal-btn-ghost" type="button">恢复默认</button>
+        <div class="modal-footer-right">
+          <button id="btn-blessing-cancel" class="modal-btn modal-btn-secondary" type="button">取消</button>
+          <button id="btn-blessing-save" class="modal-btn modal-btn-primary" type="button">保存并预览</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hint" class="hint">拖拽旋转 · 滚轮缩放 · 点击撒星光 · 1-7 切换宇宙形态 · N 切歌 · X 星云</div>
+  <div class="brand-mark" aria-hidden="true">COSMIC GALAXY TREE · 星河宇宙</div>
+
+  <canvas id="blessing-finale" class="blessing-finale" role="img" hidden></canvas>
+
+  <div id="webgl-error" class="error-overlay hidden">
+    <strong id="webgl-error-title">无法启动 3D 星河场景</strong>
+    <p id="webgl-error-text">请使用支持 WebGL2 的最新版 Chrome、Edge、Safari 或 Firefox，并开启硬件加速。</p>
+    <div id="share-fallback" class="hidden"></div>
+  </div>
+
+</body>
+</html>
